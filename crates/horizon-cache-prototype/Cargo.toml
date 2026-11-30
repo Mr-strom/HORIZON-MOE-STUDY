@@ -1,0 +1,113 @@
+[package]
+name = "horizon-cache-prototype"
+version = "0.1.0"
+edition = "2021"
+
+# Standalone research only: no dependency from the desktop or real inference worker.
+[dependencies]
+
+[features]
+tiny-file-io = ["dep:sha2", "dep:serde_json"]
+latency-analysis = ["dep:serde_json"]
+validation-study = ["dep:sha2", "dep:serde_json"]
+file-latency = ["tiny-file-io"]
+ggml-parity = ["dep:sha2", "dep:serde_json"]
+q4k-parity = ["ggml-parity"]
+gguf-manifest = ["q4k-parity"]
+olmoe-metadata = ["gguf-manifest"]
+projection-study = ["olmoe-metadata"]
+ffn-study = ["projection-study"]
+real-ffn-study = ["ffn-study"]
+exact-routing = ["ffn-study"]
+graph-boundary = ["exact-routing"]
+workspace-reuse = ["graph-boundary"]
+native-seam = ["workspace-reuse"]
+real-moe-study = ["real-ffn-study"]
+
+[dependencies.sha2]
+version = "0.10.9"
+optional = true
+
+[dependencies.serde_json]
+version = "1"
+optional = true
+
+[[bin]]
+name = "tiny_file_io"
+path = "src/bin/tiny_file_io.rs"
+required-features = ["tiny-file-io"]
+
+[[bin]]
+name = "latency_analysis"
+path = "src/bin/latency_analysis.rs"
+required-features = ["latency-analysis"]
+
+[[bin]]
+name = "validation_study"
+path = "src/bin/validation_study.rs"
+required-features = ["validation-study"]
+
+[[bin]]
+name = "file_latency"
+path = "src/bin/file_latency.rs"
+required-features = ["file-latency"]
+
+[[bin]]
+name = "ggml_parity"
+path = "src/bin/ggml_parity.rs"
+required-features = ["ggml-parity"]
+
+[[bin]]
+name = "q4k_parity"
+path = "src/bin/q4k_parity.rs"
+required-features = ["q4k-parity"]
+
+[[bin]]
+name = "gguf_manifest"
+path = "src/bin/gguf_manifest.rs"
+required-features = ["gguf-manifest"]
+
+[[bin]]
+name = "olmoe_metadata"
+path = "src/bin/olmoe_metadata.rs"
+required-features = ["olmoe-metadata"]
+
+[[bin]]
+name = "real_projection"
+path = "src/bin/real_projection.rs"
+required-features = ["projection-study"]
+
+[[bin]]
+name = "ffn_study"
+path = "src/bin/ffn_study.rs"
+required-features = ["ffn-study"]
+
+[[bin]]
+name = "real_ffn"
+path = "src/bin/real_ffn.rs"
+required-features = ["real-ffn-study"]
+
+[[bin]]
+name = "exact_routing"
+path = "src/bin/exact_routing.rs"
+required-features = ["exact-routing"]
+
+[[bin]]
+name = "graph_boundary"
+path = "src/bin/graph_boundary.rs"
+required-features = ["graph-boundary"]
+
+[[bin]]
+name = "workspace_reuse"
+path = "src/bin/workspace_reuse.rs"
+required-features = ["workspace-reuse"]
+
+[[bin]]
+name = "native_seam"
+path = "src/bin/native_seam.rs"
+required-features = ["native-seam"]
+
+[[bin]]
+name = "real_moe"
+path = "src/bin/real_moe.rs"
+required-features = ["real-moe-study"]

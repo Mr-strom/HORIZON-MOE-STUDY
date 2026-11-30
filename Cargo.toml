@@ -1,0 +1,23 @@
+[workspace]
+members = ["crates/horizon-core", "src-tauri", "crates/horizon-cache-prototype"]
+default-members = ["crates/horizon-core"]
+resolver = "2"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+strip = true
+codegen-units = 1
+
+[profile.dev.package.horizon-core]
+opt-level = 2
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.digest]
+opt-level = 3
+[profile.dev.package.block-buffer]
+opt-level = 3
+[profile.dev.package.crypto-common]
+opt-level = 3

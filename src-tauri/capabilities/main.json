@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Local Horizon window: events and user-initiated model selection only.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open"]
+}

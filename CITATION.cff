@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the technical report and the archived release."
+title: "Project Horizon: A Parity-First, Bounded CPU/ggml Study of Staged Sparse-MoE Execution"
+authors:
+  - family-names: "Kumar"
+    given-names: "Rishik P"
+    affiliation: "Independent Researcher"
+type: software
+version: "1.0.0"
+date-released: "2026-11-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/Mr-strom/HORIZON-MOE-STUDY"
+doi: "10.5281/zenodo.24684608"
+abstract: "Bounded CPU/ggml study of staged sparse-MoE execution with a parity-first evaluation protocol and an eight-token OLMoE bit-exact result."
+keywords:
+  - mixture-of-experts
+  - sparse inference
+  - CPU inference
+  - ggml
+  - llama.cpp
+  - reproducibility

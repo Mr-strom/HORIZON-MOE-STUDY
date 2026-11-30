@@ -1,0 +1,15 @@
+{
+  "title": "Project Horizon: A Parity-First, Bounded CPU/ggml Study of Staged Sparse-MoE Execution",
+  "description": "Bounded CPU/ggml study of staged sparse Mixture-of-Experts execution. Contributes a parity-first evaluation protocol, component memory accounting, a per-token bottleneck decomposition, and negative findings. Reports an eight-token OLMoE sequence whose 402,432 logits are bit-exact against a pinned llama.cpp reference. Does not demonstrate physical SSD speedup, cold-cache behaviour, whole-system 4 GiB residency, production desktop integration, broad model quality, or algorithmic novelty.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "version": "1.0.0",
+  "publication_date": "2026-11-30",
+  "creators": [
+    {"name": "Kumar, Rishik P", "affiliation": "Independent Researcher"}
+  ],
+  "keywords": ["mixture-of-experts", "sparse inference", "CPU inference", "ggml", "llama.cpp", "reproducibility"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/Mr-strom/HORIZON-MOE-STUDY", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}
