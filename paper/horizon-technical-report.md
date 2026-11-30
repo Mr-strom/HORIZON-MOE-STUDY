@@ -110,9 +110,7 @@ Four layers are kept distinct, and a number at one layer is never read as anothe
 
 The Job commit cap of 2,560 MiB does not enforce a whole-system 4 GiB bound. Each experiment checks its plan against a declared cap:
 
-```latex
-\text{plan} \le \text{cap}
-```
+    plan ≤ cap
 
 | Memory layer | Eight-token value | What it is not |
 |---|---|---|
@@ -133,31 +131,21 @@ Every milestone is backed by receipts and hashes. “Documented” means recorde
 
 Token rate, with the prompt-rate example 48 / 0.425714 = 112.75 tok/s:
 
-```latex
-R = \frac{N_{\text{generated}}}{t_{\text{decode}}}
-```
+    R = N_generated / t_decode
 
 Latency reduction:
 
-```latex
-L = \frac{T_{\text{before}} - T_{\text{after}}}{T_{\text{before}}} \times 100\%
-```
+    L = (T_before − T_after) / T_before × 100%
 
 Parity error measures:
 
-```latex
-\text{MaxAbs} = \max_i |x_i - y_i|
-```
+    MaxAbs = max_i | x_i − y_i |
 
-```latex
-\text{RMSE} = \sqrt{\frac{1}{n}\sum_i (x_i - y_i)^2}
-```
+    RMSE = sqrt( (1/n) · Σ ( x_i − y_i )² )
 
 Cache hit ratio:
 
-```latex
-H = \frac{\text{hits}}{\text{hits} + \text{misses}}
-```
+    H = hits / (hits + misses)
 
 ## 6. Experiments
 
@@ -211,14 +199,12 @@ The V1.9.1 figures below are reported in the graph-boundary report and contempor
 - The component allocation plan was 41,684,992 B, below 48 MiB.
 - The convenience compute API consumed 3,616 B per evaluation, so each context is capped at 16 evaluations before reconstruction. The cap gives (derived from 3,616 × 16; not stated in the sources):
 
-```latex
-3{,}616 \times 16 = 57{,}856\ \text{B}
-```
+    3,616 × 16 = 57,856 B
 
 - The graph-boundary configuration reported 142 passing tests. The core and reliability configurations separately reported 84 and 86 passing tests (7 and 8 ignored); these configurations overlap and are not a unique combined total.
 - 51 protected-file hashes were unchanged.
 
-Planning guards stopped unsafe runs. An initial 16-layer plan of 410,002,432 B exceeded a 384 MiB cap. Under a later 416 MiB cap, a corrected conservative plan of 595,089,280 B (567.52 MiB) still exceeded the cap, by 158,881,664 B, because 14 weight/metadata backings had been omitted. No unsafe run was made. After the persistent-session repair, two connected synthetic layers were exact (52 groups, 192,786 values; plan 395,917,440 B under 436,207,616). The corrected 16-layer synthetic run passed (416 groups, 1,542,288 values). The synthetic norm plus Q6\_K \[2048,50304\] head also passed (418 groups, 1,594,640 values). The synthetic head's argmax ties go to the lowest vocabulary index, and its token 13397 is a synthetic fixture value.
+Planning guards stopped unsafe runs. An initial 16-layer plan of 410,002,432 B exceeded a 384 MiB cap. Under a later 416 MiB cap, a corrected conservative plan of 595,089,280 B (567.52 MiB) still exceeded the cap, by 158,881,664 B, because 14 weight/metadata backings had been omitted. No unsafe run was made. After the persistent-session repair, two connected synthetic layers were exact (52 groups, 192,786 values; plan 395,917,440 B under 436,207,616). The corrected 16-layer synthetic run passed (416 groups, 1,542,288 values). The synthetic norm plus Q6_K [2048, 50304] head also passed (418 groups, 1,594,640 values). The synthetic head's argmax ties go to the lowest vocabulary index, and its token 13397 is a synthetic fixture value.
 
 ### 6.6 Eight-token OLMoE run and bottleneck decomposition (research track, research executable)
 
@@ -318,17 +304,11 @@ Memory results, as component or process counters and not whole-system memory: th
 | Headroom under 12 GiB | 4,236,995,040 |  |
 | Reuse opportunity | 2,369,372,160 | **NOT saved** |
 
-```latex
-2 \times 487{,}587{,}840 = 975{,}175{,}680
-```
+    2 × 487,587,840 = 975,175,680 B
 
-```latex
-8 \times 975{,}175{,}680 + 844{,}719{,}104 + 1{,}782{,}304 = 8{,}647{,}906{,}848
-```
+    8 × 975,175,680 + 844,719,104 + 1,782,304 = 8,647,906,848 B
 
-```latex
-12{,}884{,}901{,}888 - 8{,}647{,}906{,}848 = 4{,}236{,}995{,}040
-```
+    12,884,901,888 − 8,647,906,848 = 4,236,995,040 B
 
 ### 7.7 Bottleneck decomposition (Table 7)
 
